@@ -1,4 +1,3 @@
-import Skills from "@/components/Skills.tsx";
 import AboutMe from "@/components/AboutMe.tsx";
 import Information from "@/components/Information.tsx";
 import { useTranslation } from "react-i18next";
@@ -8,32 +7,14 @@ export default function Home() {
 
   return (
     <div>
-      <div className="md:flex">
-  
-        <div className="md:w-1/2 xl:w-1/2">
-          <AboutMe />
-        </div>
-        
-        <div className="md:w-1/2 xl:flex xl:w-full">
-        
-          <div className="md:pl-2 xl:w-full">
-            <Information documents={t("education", { returnObjects: true })} />
-          </div>
-        
-          <div className="md:pl-2 xl:w-full">
-            <Information
-              documents={t("experiences", { returnObjects: true })}
-            />
-            <Information
-              documents={t("certificates", { returnObjects: true })}
-            />
-          </div>
-        
-        </div>
-      
-      </div>
-      <Skills />
+      <AboutMe />
+      <Information documents={t("tossmobile", { returnObjects: true })} />
+      <Information documents={t("experiences", { returnObjects: true })} />
       <Information documents={t("portfolio", { returnObjects: true })} />
+      <div className="grid gap-x-2 md:grid-cols-2">
+        <Information documents={t("education", { returnObjects: true })} />
+        <Information documents={t("certificates", { returnObjects: true })} />
+      </div>
     </div>
   );
 }

@@ -57,7 +57,7 @@ const Information = ({ documents }: InformationProps) => {
                     dangerouslySetInnerHTML={{ __html: item.job }}
                   />
                 )}
-                <ul>
+                <ul className="list-disc space-y-1 pl-5 leading-relaxed">
                   {item.descriptions?.map((description, descriptionIndex) => (
                     <li
                       key={descriptionIndex}
