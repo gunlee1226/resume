@@ -4,8 +4,8 @@ project:
 profile:
   name: 이건호 [Lee, gunho]
   email: gunlee1226@gmail.com
-  position: Back End Developer
-  description: 사용자를 생각하며, 개발하는 개발자
+  position: 백엔드 개발자 · Application Architect
+  description: 통신 서비스의 백엔드를 설계·개발하고, 애플리케이션이 동작하는 AWS 환경과 배포 파이프라인을 직접 구성합니다.
 
 education:
   title: 교육
@@ -40,17 +40,8 @@ education:
         - 졸업
 
 portfolio:
-  title: 포트폴리오
+  title: 애버커스소프트웨어 주요 프로젝트
   contents:
-  
-    - name: '토스모바일 서비스 운영'
-      position: '토스모바일'
-      date:
-        from: 2025년 11월
-        to: current
-      descriptions:
-        - Backend Develop Team Manager
-
     - name: 'LGU+ 고객언어포털2.0'
       position: '애버커스소프트웨어'
       date:
@@ -198,62 +189,49 @@ portfolio:
    
 
 
-skill:
-  title: Skills
+tossmobile:
+  title: 토스모바일 · IT & Security팀
   contents:
-    - title: Backend
-      items:
-        - title: Python + FastAPI / Python + DJango
-          level: 4
-        - title: Java + Spring Boot
-          level: 5
-    - title: Database
-      items:
-        - title: Oracle
-          level: 5
-        - title: MySQL / MariaDB
-          level: 5
-    - title: DevOps
-      items:
-        - title: Public Cloud AWS
-          level: 5
-        - title: Docker / Kubernetes
-          level: 5
-        - title: Jenkins / Github Actions / ArgoCD
-          level: 5
-        - title: Git
-          level: 5
-        - title: Linux / Unix
-          level: 5
-    - title: 언어
-      items:
-        - title: 한국어
-          level: 5
-        - title: 영어
-          level: 3
+    - name: 백엔드 개발자 · 매니저
+      date: { from: "2025.11", to: 재직 중 }
+      job: 고객 홈페이지와 백오피스를 구축하고 셀프개통 시스템 설계에 공동 참여했습니다. 서비스 간 인증과 권한을 설계하고, 배포 환경과 운영 도구를 구축했습니다.
+    - name: 셀프개통 시스템 공동 설계 및 구축
+      date: { from: "2026.04", to: "2026.11" }
+      descriptions:
+        - <strong>이상거래탐지시스템(FDS)</strong>을 구축해 개통·유심 배송 시도 시 이상거래를 판단하도록 했습니다. 운영 어드민에 등록된 개통 제한 고객은 개통을 차단하고, 이상거래는 항목별로 차단하거나 모니터링하도록 구현했습니다. 관리자는 고객별 제한을 해제하거나 항목을 모니터링으로 전환할 수 있습니다.
+        - 웹 게이트웨이와 인증 서버를 구축했습니다. 출시 전에는 ALB에 OIDC 인증을 적용해 내부 사용자만 접근하도록 했으며 외부 연동 API에는 허용 목록을 적용했습니다.
+        - EKS 기반 개통 관리자 백엔드를 구축했습니다. 기존 관리자 웹과 DynamoDB 세션을 공유하되 개통 권한은 별도로 관리했습니다. 승인 웹훅으로 권한을 부여하고 권한 변경 이력을 기록했습니다.
+        - 개통 어드민의 엑셀 다운로드를 개발하고 파일 업로드는 기존 ECS 파일 서버와 연동했습니다.
+        - 배치·웹·WAS의 GoCD 배포 파이프라인을 구분하고 공통 베이스 이미지를 사용하도록 설계했습니다. Java 서비스의 Tomcat 버전은 commons 패키지에서 관리하도록 변경했습니다.
+    - name: 고객 홈페이지 및 서비스관리 백오피스 구축
+      date: { from: "2025.11", to: "2026.02" }
+      descriptions:
+        - 운영자가 등록한 콘텐츠가 고객 홈페이지에 반영되도록 공지·FAQ·약관 조회 API, 관리자 콘텐츠 등록·수정 API와 파일 업로드를 설계·구현했습니다. 고객 웹은 CloudFront와 S3에서 제공하고 조회 API는 ECS에서 운영했습니다.
+        - 관리자 웹의 Nginx와 ECS 환경을 구성했습니다. Lambda 기반 백엔드에서 Okta SSO 로그인과 권한 관리를 구현하고 DynamoDB에서 관리자 세션을 관리했습니다.
+    - name: 개인정보 이용 이력 및 운영 어드민 성능 개선
+      date: { from: 재직 중 병행 }
+      descriptions:
+        - 서비스관리 어드민 설계 단계부터 개인정보 이용 이력을 기록하고, 유통망·가입/신청/변경·모바일케어에도 액션 로그를 적용했습니다. 코어가 1분 주기로 수집하며 최근 90일은 DB에, 이후 이력은 2년까지 S3에 보관하도록 구현했습니다.
+        - 토스모바일 운영 어드민에 대용량 엑셀 다운로드 전용 파드를 신설해 일반 관리자 요청과 대량 작업의 실행 환경을 분리했습니다.
+    - name: 보안 패치 및 배포 자동화
+      date: { from: 재직 중 병행 }
+      descriptions:
+        - ISMS 재인증심사 후속 조치로 Amazon Linux 2 서버를 Amazon Linux 2023으로 전환하고 Rocky Linux를 8.10으로 업그레이드했습니다. Java와 Spring Boot 패치도 수행했습니다.
+        - Jenkins가 매일 새벽 Java·Node.js·Python 공통 베이스 이미지의 변경 사항을 분석해 ECR에 날짜 및 latest 태그로 게시하고, 각 서비스가 배포 시 갱신된 이미지를 사용하도록 구성했습니다.
+        - EC2에서 실제 사용 중인 JDK를 확인하고 업그레이드와 서비스 재기동까지 수행하는 Jenkins 작업을 구현했습니다. GitHub Actions 배포 구성, 성능 테스트, Kafka·Redis·GitHub Enterprise 업그레이드도 수행했습니다.
+    - name: 보안 점검 및 협업 도구 구축
+      date: { from: 재직 중 병행 }
+      descriptions:
+        - API-RADAR를 개발해 GitHub App으로 저장소를 연동하고 외부 공개 API의 취약점을 매일 점검했습니다. 변경 여부를 Slack에 알리고, 변경 시 사내망에서 열람하는 보고서를 생성하도록 했습니다.
+        - Python 3.12·FastAPI와 Lambda로 Zscaler 승인봇을 개발했습니다. 사용자가 승인을 받으면 ZIA·ZPA 비활성화 또는 로그아웃에 필요한 일회용 패스워드를 발급하도록 구현했습니다.
+        - Jira를 도입하고 Slack 요청에 티켓 이모지를 달면 이슈가 생성돼 개발팀에 알림이 가도록 구성했습니다. 개발·인프라팀 간 방화벽 및 Vault 설정 요청도 Jira에 기록해 ISMS 증적으로 활용했습니다.
 
 experiences:
-  title: 경력
+  title: 이전 경력
   contents:
-    - name: 토스모바일 / IT & Security팀 / 매니저
-      position: Backend Developer
-      job: 토스 100% 지분의 계열사인 토스모바일 IT &amp; Security팀에서 백엔드 개발자로 근무하고 있습니다. <br />
-          팀은 인프라, 네트워크 보안, 개인정보보호, 개발 파트로 구성된 10명 내외의 소규모 팀으로, CISO 직속 조직입니다. <br />
-          보안을 최우선으로 하는 환경에서 CISO와 함께 업무하며, 보안 중심의 개발 문화를 경험하고 있습니다. <br />
-          주 업무는 백엔드 개발이며, SI 시절 쌓은 TA(Technical Architect) 경험을 바탕으로 인프라 설계 및 구성에도 참여합니다. <br />
-          AWS Lambda를 활용한 서버리스 백엔드를 설계·구현하였으며, 서비스 간 연동 시 Lambda → Lambda IAM Invoke 방식을 적용해 최소 권한 원칙을 준수하였습니다. <br />
-          Security Group, ECS, HTTP API Gateway, VPC Endpoint 등 AWS 인프라를 직접 설계·구성하며, 보안을 최우선으로 고려한 아키텍처를 구축하고 있습니다.
-      date:
-        from: 2025년 11월
-        to: current
-        
     - name: 애버커스 소프트웨어 / 데이터플랫폼사업팀 / 선임
       position: Backend Developer & Technology Architecture
-      job: SI개발회사에서 근무하였으며 <br />
-            신입사원시절 프론트엔드 개발을 시작으로 SWA,TA 의 업무를 부여받아 성공적으로 프로젝트를 완수한 경험이있습니다.<br />
-            이후 백엔드 개발을 시작하였고, 현재는 백엔드 개발, SWA, TA 의 업무를 수행하고 있습니다. <br />
-            개발자란 단순히 코드를 작성하는것이 아닌 최적의 소프트웨어를 만들어 내는 사람이라고 생각하고. <br />
-            자신없는 분야라 할지라도 부딛혀서 배우고 있습니다.
+      job: 통신 서비스의 백엔드 개발과 애플리케이션·인프라 설계를 담당했습니다. LG U+ 상품출시 지원 시스템의 구축·운영·고도화에 참여하고 사내 개발 환경을 운영했습니다.
       date:
         from: 2021년 3월
         to: 2025년 10월
@@ -268,4 +246,4 @@ certificates:
 
 update:
   description: 수정일자
-  date: 2026년 4월 28일
+  date: 2026년 11월 29일
