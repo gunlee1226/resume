@@ -10,6 +10,7 @@ interface InformationProps {
     title: string;
     contents: {
       name: string;
+      group?: string;
       position?: string;
       job?: string;
       date: {
@@ -40,9 +41,10 @@ const Information = ({ documents }: InformationProps) => {
       <CardContent className="grid gap-4">
         <div>
           {documents.contents?.map((item) => (
-            <div
+            <div key={item.name}>
+              {item.group && <h3 className="mb-3 font-semibold">{item.group}</h3>}
+              <div
               className="mb-4 grid grid-cols-[25px_1fr] items-start pb-4 last:mb-0 last:pb-0"
-              key={item.name}
             >
               <span className="flex h-2 w-2 translate-y-1 rounded-full bg-sky-500" />
               <div className="space-y-1">
@@ -67,6 +69,7 @@ const Information = ({ documents }: InformationProps) => {
                     />
                   ))}
                 </ul>
+              </div>
               </div>
             </div>
           ))}
