@@ -5,15 +5,14 @@ profile:
   name: 이건호 [Lee, gunho]
   email: gunlee1226@gmail.com
   position: 백엔드 개발자 · Application Architect
-  description: 통신 서비스의 백엔드를 설계·개발하고, 애플리케이션이 동작하는 AWS 환경과 배포 파이프라인을 직접 구성합니다.
+  description: 새로운 업무를 빠르게 익히고, 프론트엔드부터 인프라까지 동료들과 함께 문제를 푸는 백엔드 개발자 이건호입니다.
 
   stackTitle: 주요 기술
   stack:
-    백엔드: Java, Spring Boot, Spring Batch, JPA, Python, FastAPI
-    인프라: AWS (EKS, ECS, Lambda, S3, CloudFront, ALB), Kubernetes, Docker, Nginx
+    백엔드: Java, Spring Boot, Spring Batch, JPA, Python, Django, FastAPI
+    인프라: AWS, Kubernetes, Docker, Linux
     데이터: MySQL, Oracle, PostgreSQL, DynamoDB, Redis, Kafka
     배포·운영: GoCD, Jenkins, GitHub Actions, Grafana
-    인증·보안: Okta (SSO·OIDC), Vault
     프론트엔드: Vue.js, TypeScript
 
 education:
@@ -204,23 +203,22 @@ tossmobile:
   contents:
     - name: 백엔드 개발자 · 매니저
       date: { from: "2025.11", to: 재직 중 }
-      job: 고객 홈페이지와 백오피스를 구축하고 셀프개통 시스템 설계에 공동 참여했습니다. 서비스 간 인증과 권한을 설계하고, 배포 환경과 운영 도구를 구축했습니다.
+      job: 홈페이지와 백오피스를 구축하고 셀프개통 시스템을 공동 설계했습니다. ISMS 사후심사에 대응해 서버와 애플리케이션의 보안 패치를 담당했습니다.
     - name: 셀프개통 시스템 공동 설계 및 구축
       date: { from: "2026.04", to: "2026.11" }
+      job: 셀프개통 시스템을 공동 설계하고, 이상거래탐지시스템(FDS)과 인증 서버, 개통 관리자 백엔드를 구축했습니다.
       descriptions:
-        - <strong>이상거래탐지시스템(FDS)</strong>을 구축해 개통·유심 배송 시도 시 이상거래를 판단하도록 했습니다. 운영 어드민에 등록된 개통 제한 고객은 개통을 차단하고, 이상거래는 항목별로 차단하거나 모니터링하도록 구현했습니다. 관리자는 고객별 제한을 해제하거나 항목을 모니터링으로 전환할 수 있습니다.
-        - 웹 게이트웨이와 인증 서버를 구축했습니다. 출시 전에는 ALB에 OIDC 인증을 적용해 내부 사용자만 접근하도록 했으며 외부 연동 API에는 허용 목록을 적용했습니다.
-        - EKS 기반 개통 관리자 백엔드를 구축했습니다. 기존 관리자 웹과 DynamoDB 세션을 공유하되 개통 권한은 별도로 관리했습니다. 승인 웹훅으로 권한을 부여하고 권한 변경 이력을 기록했습니다.
-        - 개통 어드민의 엑셀 다운로드를 개발하고 파일 업로드는 기존 ECS 파일 서버와 연동했습니다. 마케팅·CS팀 대시보드용 통계 API를 개발해 일·주·월별 유입 사용자 수, 개통 시도·완료 건수, 개통 절차의 단계별 이탈 현황을 집계했습니다.
-        - 번호이동 동의 확인에 사용하는 ARS 녹취를 인비즈넷과 연동했습니다. 녹취 파일을 Amazon S3에 적재하고 Amazon Transcribe로 음성을 텍스트로 변환해 파일로 저장했습니다.
-        - 신규 셀프개통 백엔드의 향후 패치 관리를 고려해 Spring Boot 기준 버전을 3.5.x에서 4.1.1로 올렸습니다. 배치·웹·WAS의 GoCD 배포 파이프라인을 구분하고 공통 베이스 이미지를 사용하도록 설계했습니다. Java 서비스의 Tomcat 버전은 commons 패키지에서 관리하도록 변경했습니다.
-      job: 모바일 웹앱의 지원 가능 OS 버전을 파악하기 위해 iOS는 Xcode로, Android는 Android Studio로 버전별 호환성을 테스트했습니다.
-    - name: 고객 홈페이지 및 서비스관리 백오피스 구축
+        - <strong>이상거래 탐지</strong> — 개통·유심 배송 요청을 검사하고, 운영자가 항목별 차단·모니터링을 선택하거나 개별 고객의 제한을 해제하도록 구현했습니다.
+        - <strong>인증·권한</strong> — 웹 게이트웨이와 인증 서버를 구축했습니다. EKS 기반 개통 어드민은 기존 관리자 세션을 공유하고, 개통 권한은 승인 웹훅으로 별도 부여해 이력을 남겼습니다.
+        - <strong>개통 통계</strong> — 마케팅·CS팀이 유입부터 개통 완료까지의 흐름과 단계별 이탈을 확인하도록 일·주·월별 집계 API를 개발했습니다.
+        - <strong>번호이동 동의 녹취</strong> — 인비즈넷 ARS 녹취를 S3에 저장하고 Amazon Transcribe로 텍스트 파일을 생성했습니다.
+        - <strong>배포·패치 관리</strong> — 배치·웹·WAS별 GoCD 파이프라인을 구성하고 공통 베이스 이미지를 적용하도록 설계했습니다. 신규 백엔드는 Spring Boot 4.1.1로 올리고 Tomcat 버전은 공통 패키지에서 관리했습니다.
+    - name: 홈페이지 및 서비스관리 백오피스 구축
       date: { from: "2025.11", to: "2026.02" }
+      job: 운영자가 계열사 중앙 시스템을 거치지 않고 홈페이지 콘텐츠를 관리하도록 백오피스를 구축했습니다. 마케팅 대시보드를 운영할 수 있도록 개인정보 처리 시스템과 분리했습니다.
       descriptions:
-        - 계열사 중앙관리시스템을 거치지 않고 운영자가 홈페이지 콘텐츠를 직접 등록·수정할 수 있도록 서비스관리 백오피스를 구축했습니다. 마케팅팀의 대시보드 활용 요구를 반영해 백오피스를 개인정보 처리 시스템과 분리했습니다.
-        - 운영자가 등록한 콘텐츠가 고객 홈페이지에 반영되도록 공지·FAQ·약관 조회 API, 관리자 콘텐츠 등록·수정 API와 파일 업로드를 설계·구현했습니다. 고객 웹은 CloudFront와 S3에서 제공하고 조회 API는 ECS에서 운영했습니다.
-        - 관리자 웹의 Nginx와 ECS 환경을 구성했습니다. Lambda 기반 백엔드에서 Okta SSO 로그인과 권한 관리를 구현하고 DynamoDB에서 관리자 세션을 관리했습니다.
+        - 공지·FAQ·약관 조회, 콘텐츠 등록·수정, 파일 업로드 API를 개발했습니다. 정적 콘텐츠는 CloudFront·S3로 제공하고 조회 API는 ECS에서 운영했습니다.
+        - 관리자 웹의 Nginx·ECS 환경을 구성하고, Lambda 백엔드에 Okta SSO와 권한 관리, DynamoDB 세션을 구현했습니다.
     - name: 개인정보 이용 이력 및 운영 어드민 성능 개선
       date: { from: 재직 중 병행 }
       descriptions:
@@ -229,7 +227,7 @@ tossmobile:
     - name: 보안 점검·패치 및 배포 자동화
       date: { from: 재직 중 병행 }
       descriptions:
-        - ISMS 재인증심사 후속 조치로 Amazon Linux 2 서버를 Amazon Linux 2023으로 전환하고 Rocky Linux를 8.10으로 업그레이드했습니다. Java와 Spring Boot 패치도 수행했습니다.
+        - ISMS 사후심사 후속 조치로 Amazon Linux 2 서버를 Amazon Linux 2023으로 전환하고 Rocky Linux를 8.10으로 업그레이드했습니다. Java와 Spring Boot 패치도 수행했습니다.
         - Jenkins가 매일 새벽 Java·Node.js·Python 공통 베이스 이미지의 변경 사항을 분석해 ECR에 날짜 및 latest 태그로 게시하고, 각 서비스가 배포 시 갱신된 이미지를 사용하도록 구성했습니다.
         - EC2에서 실제 사용 중인 JDK를 확인하고 업그레이드와 서비스 재기동까지 수행하는 Jenkins 작업을 구현했습니다. GitHub Actions 배포 구성, 성능 테스트, Kafka·Redis·GitHub Enterprise 업그레이드도 수행했습니다.
         - GitHub App으로 저장소를 연동하고 Jenkins에서 API-RADAR를 매일 실행해 외부 공개 API의 추가·변경을 감지했습니다. 결과를 Slack으로 알리고, 변경 시 내부 보고서를 생성해 API별 취약점 진단 판정을 기록하도록 했습니다.
