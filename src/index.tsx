@@ -1,5 +1,5 @@
 import Footer from "@/components/layouts/footer.tsx";
-import { Outlet } from "react-router-dom";
+import Home from "@/pages/Home.tsx";
 import Header from "@/components/layouts/header/index.tsx";
 
 export default function Index() {
@@ -7,7 +7,7 @@ export default function Index() {
     <div>
       <Header />
       <main className="mx-auto w-full max-w-[85rem] px-4 py-5">
-        <Outlet />
+        <Home />
       </main>
       <Footer />
     </div>

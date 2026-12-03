@@ -6,18 +6,11 @@ import Main from "./index.tsx";
 import "@/lib/dark-mode.ts";
 import { HelmetProvider } from "react-helmet-async";
 import "@/lib/locales";
-import Home from "@/pages/Home.tsx";
 
 const router = createBrowserRouter([
   {
     path: "/resume",
     element: <Main />,
-    children: [
-      {
-        path: "",
-        element: <Home />,
-      },
-    ],
   },
 ]);
 

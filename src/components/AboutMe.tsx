@@ -7,18 +7,18 @@ const AboutMe = () => {
   const stack = t("profile.stack", { returnObjects: true }) as Record<string, string>;
 
   return (
-    <div className="rounded py-2 shadow">
-      <figure className="rounded-xl bg-slate-100 p-8 md:flex md:p-0 dark:bg-slate-800">
+    <div className="grid gap-3 py-2 md:grid-cols-2">
+      <figure className="flex min-w-0 flex-col items-center justify-center gap-4 rounded-xl border bg-card p-5 text-card-foreground shadow-sm xl:flex-row">
         <img
-          className="mx-auto h-24 w-24 rounded-full md:h-auto md:w-48 md:rounded-none"
+          className="h-24 w-24 shrink-0 rounded-full object-cover"
           src={avatar}
           alt=""
           width="384"
           height="512"
         />
-        <div className="space-y-4 pt-6 text-center md:p-8 md:text-left">
+        <div className="min-w-0 space-y-3 text-center xl:text-left">
           <blockquote>
-            <p className="text-lg font-medium text-slate-900 dark:text-slate-100">
+            <p className="break-keep text-lg font-medium text-slate-900 dark:text-slate-100">
               {t("profile.description")}
             </p>
           </blockquote>
@@ -35,9 +35,9 @@ const AboutMe = () => {
           </figcaption>
         </div>
       </figure>
-      <section className="px-5 py-4">
+      <section className="min-w-0 rounded-xl border bg-card p-5 text-card-foreground shadow-sm">
         <h2 className="mb-2 font-semibold">{t("profile.stackTitle")}</h2>
-        <dl className="grid gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <dl className="grid gap-x-6 gap-y-2 text-sm lg:grid-cols-2">
           {Object.entries(stack).map(([category, tools]) => (
             <div key={category}>
               <dt className="font-medium">{category}</dt>
